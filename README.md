@@ -1,16 +1,22 @@
-# BYD Destroyer Services (Beta)
-
+# BYD Destroyer Services
 A small background app that lets other apps control a BYD car's climate. No root, nothing added to the screen.
+Made for the **BYD Destroyer 05**.
 
-![BYD Destroyer Services](docs/screenshots/main-light.png)
+![BYD Destroyer Services](docs/screenshots/main-light-2.png)
 
 ## Features
-- **Climate:** temperature, fan, A/C, recirculation, airflow and defrost.
+- **Climate:** on/off, A/C (cooling), temperature 17–33°C, fan 1–7, recirculation, airflow (face, face + feet, feet, feet + windshield), front and rear defrost.
+- **Checked with the car:** every change is read back; if the car missed it, it's sent again.
 - **For other apps:** one simple API (see below). BYD Destroyer Assistant uses it for voice commands.
-- **You decide:** apps signed by the same developer work right away; any other app must be allowed once. One switch turns all app access off.
+- **You decide:** apps from the same developer work right away; any other app must be allowed once. One switch turns all app access off.
 - **Try it:** test every control from the app's screen.
+- **Voice commands:** example phrases for BYD Destroyer Assistant, by feature.
+- **Check this car:** a read-only report (saved to Download, or share it) so other BYD models can be added.
 - **Easy to remove:** uninstall it, and apps that use it just lose car controls.
-- **Tested on:** BYD Destroyer 05 only. Other BYD models may not work (yet).
+
+### BYD Destroyer 05 only
+- **Side mirror heating:** heats with the rear defrost. "Defrost my side mirrors" turns it on.
+- **One cabin temperature:** both temperature dials are linked.
 
 ## For app makers
 ```kotlin
