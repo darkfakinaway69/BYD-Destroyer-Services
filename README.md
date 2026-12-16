@@ -7,6 +7,7 @@ Made for the **BYD Destroyer 05**.
 ## Features
 - **Climate:** on/off, A/C (cooling), temperature 17–33°C, fan 1–7, recirculation, airflow (face, face + feet, feet, feet + windshield), front and rear defrost.
 - **Car info:** battery, fuel, range, distance, doors, the left front window and tyre pressure, updated every 2 seconds. Read only.
+- **Tyre pressure and temperature:** on a drawing of the car, which also shows open doors and the headlights. The same card as in the patched Google Maps.
 - **Your real fuel use:** from the fuel gauge, the litres you fill in and the distance driven.
 - **Checked with the car:** every change is read back; if the car missed it, it's sent again.
 - **For other apps:** one simple API (see below). BYD Destroyer Assistant uses it for voice commands.
