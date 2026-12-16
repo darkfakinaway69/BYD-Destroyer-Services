@@ -6,6 +6,8 @@ Made for the **BYD Destroyer 05**.
 
 ## Features
 - **Climate:** on/off, A/C (cooling), temperature 17–33°C, fan 1–7, recirculation, airflow (face, face + feet, feet, feet + windshield), front and rear defrost.
+- **Car info:** battery, fuel, range, distance, doors, the left front window and tyre pressure, updated every 2 seconds. Read only.
+- **Your real fuel use:** from the fuel gauge, the litres you fill in and the distance driven.
 - **Checked with the car:** every change is read back; if the car missed it, it's sent again.
 - **For other apps:** one simple API (see below). BYD Destroyer Assistant uses it for voice commands.
 - **You decide:** apps from the same developer work right away; any other app must be allowed once. One switch turns all app access off.
@@ -26,7 +28,7 @@ r?.getBoolean("ok")      // true / false
 r?.getString("message")  // "Fan at 3." (short text you can show or read aloud)
 ```
 Methods: `info`, `request_access`, `get_state`, `set_power`, `set_ac`, `set_temperature`, `set_fan`, `set_recirculation`,
-`set_airflow`, `set_defrost`. Arguments and reply keys are in [CarApi.kt](app/src/main/java/com/overlay/byd/destroyer/services/CarApi.kt)
+`set_airflow`, `set_defrost`, `get_car_info`. Arguments and reply keys are in [CarApi.kt](app/src/main/java/com/overlay/byd/destroyer/services/CarApi.kt)
 (copy that file into your app). On Android 11+, add `<queries><package android:name="com.overlay.byd.destroyer.services"/></queries>`.
 
 First time: call `request_access`, then open the app with the action `com.overlay.byd.destroyer.services.action.REQUEST_ACCESS`
