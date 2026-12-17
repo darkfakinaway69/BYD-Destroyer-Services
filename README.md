@@ -14,13 +14,13 @@ Made for the **BYD Destroyer 05 Dynamic**. The Premium can be picked too (under 
 - **You decide:** apps from the same developer work right away; any other app must be allowed once. One switch turns all app access off.
 - **Try it:** test every control from the app's screen.
 - **Voice commands:** example phrases for BYD Destroyer Assistant, by feature.
-- **Check this car:** a read-only report (saved to Download, or share it) so other BYD models can be added.
+- **Check this car:** a report (saved to Download, or share it) so other BYD models can be added. It can also test the windows and locks, if you choose to.
 - **Easy to remove:** uninstall it, and apps that use it just lose car controls.
 
-### BYD Destroyer 05 Dynamic only
+### BYD Destroyer 05 (Dynamic and Premium)
 - **Side mirror heating:** heats with the rear defrost. "Defrost my side mirrors" turns it on.
 - **One cabin temperature:** both temperature dials are linked.
-- **Windows and locks:** the app shows what works on your car, and you can try each one. On the Dynamic, reading the doors and the left front window works; moving windows and locking doors didn't.
+- **Windows and locks:** the status of what your car reports (the Dynamic reports only the left front window).
 
 ## For app makers
 ```kotlin
