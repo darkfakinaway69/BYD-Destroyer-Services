@@ -6,7 +6,7 @@ Made for the **BYD Destroyer 05 Dynamic**. The Premium can be picked too (under 
 
 ## Features
 - **Climate:** on/off, A/C (cooling), temperature 17–33°C, fan 1–7, recirculation, airflow (face, face + feet, feet, feet + windshield), front and rear defrost.
-- **Car info:** battery, fuel, range, distance, doors, the left front window and tyre pressure, updated every 2 seconds. Read only.
+- **Car info:** battery, fuel, range, distance, doors, the driver window and tyre pressure, updated every 2 seconds. Read only.
 - **Tyre pressure and temperature:** on a drawing of the car, which also shows open doors and the headlights. The same card as in the patched Google Maps.
 - **Your real fuel use:** from the fuel gauge, the litres you fill in and the distance driven.
 - **Checked with the car:** every change is read back; if the car missed it, it's sent again.
@@ -20,7 +20,7 @@ Made for the **BYD Destroyer 05 Dynamic**. The Premium can be picked too (under 
 ### BYD Destroyer 05 (Dynamic and Premium)
 - **Side mirror heating:** heats with the rear defrost. "Defrost my side mirrors" turns it on.
 - **One cabin temperature:** both temperature dials are linked.
-- **Windows and locks:** the status of what your car reports (the Dynamic reports only the left front window).
+- **Windows and locks:** the status of what your car reports (the Dynamic reports only the driver window).
 
 ## For app makers
 ```kotlin
