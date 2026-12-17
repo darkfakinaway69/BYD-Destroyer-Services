@@ -1,6 +1,6 @@
 # BYD Destroyer Services
 A small background app that lets other apps control a BYD car's climate. No root, nothing added to the screen.
-Made for the **BYD Destroyer 05**.
+Made for the **BYD Destroyer 05 Dynamic**. The Premium can be picked too (under Car model), but hasn't been tested.
 
 ![BYD Destroyer Services](docs/screenshots/main-light-2.png)
 
@@ -17,9 +17,10 @@ Made for the **BYD Destroyer 05**.
 - **Check this car:** a read-only report (saved to Download, or share it) so other BYD models can be added.
 - **Easy to remove:** uninstall it, and apps that use it just lose car controls.
 
-### BYD Destroyer 05 only
+### BYD Destroyer 05 Dynamic only
 - **Side mirror heating:** heats with the rear defrost. "Defrost my side mirrors" turns it on.
 - **One cabin temperature:** both temperature dials are linked.
+- **Windows and locks:** the app shows what works on your car, and you can try each one. On the Dynamic, reading the doors and the left front window works; moving windows and locking doors didn't.
 
 ## For app makers
 ```kotlin
