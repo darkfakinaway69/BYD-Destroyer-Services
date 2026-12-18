@@ -22,6 +22,11 @@ Made for the **BYD Destroyer 05 Dynamic**. The Premium can be picked too (under 
 - **One cabin temperature:** both temperature dials are linked.
 - **Windows and locks:** the status of what your car reports (the Dynamic reports only the driver window).
 
+
+## Updates
+
+The app checks for a new version once a day and tells you in a notification when one is ready; press **Install** under **Updates**. Turn on **Get test versions** to also get test versions.
+
 ## For app makers
 ```kotlin
 val uri = Uri.parse("content://com.overlay.byd.destroyer.services.car")
