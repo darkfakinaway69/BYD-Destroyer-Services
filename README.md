@@ -5,7 +5,7 @@ Made for the **BYD Destroyer 05 Dynamic**. The Premium can be picked too (under 
 ![BYD Destroyer Services](docs/screenshots/main-light-2.png)
 
 ## Features
-- **Climate:** on/off, A/C (cooling), temperature 17–33°C, fan 1–7, recirculation, airflow (face, face + feet, feet, feet + windshield), front and rear defrost.
+- **Climate:** on/off, A/C (cooling), temperature 17–33°C, fan 1–7, recirculation, auto mode, max cooling, airflow (face, face + feet, feet, feet + windshield, windshield, face + windshield, face + feet + windshield), front and rear defrost, and the outside temperature.
 - **Car info:** battery, fuel, range, distance, doors, the driver window and tyre pressure, updated every 2 seconds. Read only.
 - **Tyre pressure and temperature:** on a drawing of the car, which also shows open doors and the headlights. The same card as in the patched Google Maps.
 - **Your real fuel use:** from the fuel gauge, the litres you fill in and the distance driven.
@@ -30,7 +30,7 @@ r?.getBoolean("ok")      // true / false
 r?.getString("message")  // "Fan at 3." (short text you can show or read aloud)
 ```
 Methods: `info`, `request_access`, `get_state`, `set_power`, `set_ac`, `set_temperature`, `set_fan`, `set_recirculation`,
-`set_airflow`, `set_defrost`, `get_car_info`. Arguments and reply keys are in [CarApi.kt](app/src/main/java/com/overlay/byd/destroyer/services/CarApi.kt)
+`set_airflow`, `set_defrost`, `set_auto`, `set_max_cooling`, `get_car_info`. Arguments and reply keys are in [CarApi.kt](app/src/main/java/com/overlay/byd/destroyer/services/CarApi.kt)
 (copy that file into your app). On Android 11+, add `<queries><package android:name="com.overlay.byd.destroyer.services"/></queries>`.
 
 First time: call `request_access`, then open the app with the action `com.overlay.byd.destroyer.services.action.REQUEST_ACCESS`
