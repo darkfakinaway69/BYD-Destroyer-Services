@@ -6,7 +6,7 @@ Made for the **BYD Destroyer 05 Dynamic**. The Premium can be picked too (under 
 
 ## Features
 - **Climate:** on/off, A/C (cooling), temperature 17–33°C, fan 1–7, recirculation, auto mode, max cooling, airflow (face, face + feet, feet, feet + windshield, windshield, face + windshield, face + feet + windshield), front and rear defrost, and the outside temperature.
-- **Car info:** battery, fuel, range, distance, doors, the driver window and tyre pressure, updated every 2 seconds. Read only.
+- **Car info:** battery (with about how many kWh are left: 8.3 kWh Dynamic, 18.3 kWh Premium, or enter your own), fuel, range, distance, doors, the driver window and tyre pressure, updated every 2 seconds. Read only.
 - **Tyre pressure and temperature:** on a drawing of the car, which also shows open doors and the headlights. The same card as in the patched Google Maps.
 - **Your real fuel use:** from the fuel gauge, the litres you fill in and the distance driven.
 - **Checked with the car:** every change is read back; if the car missed it, it's sent again.
