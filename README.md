@@ -2,7 +2,7 @@
 A small background app that lets other apps control a BYD car's climate. No root, nothing added to the screen.
 Made for the **BYD Destroyer 05 Dynamic**. The Premium can be picked too (under Car model), but hasn't been tested.
 
-![BYD Destroyer Services](docs/screenshots/main-light-2.png)
+![BYD Destroyer Services](docs/screenshots/main-light-3.png)
 
 ## Features
 - **Climate:** on/off, A/C (cooling), temperature 17–33°C, fan 1–7, recirculation, auto mode, max cooling, airflow (face, face + feet, feet, feet + windshield, windshield, face + windshield, face + feet + windshield), front and rear defrost, and the outside temperature.
