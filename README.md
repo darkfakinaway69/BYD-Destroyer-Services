@@ -42,15 +42,15 @@ The app checks for a new version once a day and notifies you when one is ready; 
 ## For app makers
 
 ```kotlin
-val uri = Uri.parse("content://com.overlay.byd.destroyer.services.car")
+val uri = Uri.parse("content://com.gil.byd.destroyer.services.car")
 val r = contentResolver.call(uri, "set_fan", null, bundleOf("level" to 3))
 r?.getBoolean("ok")      // true / false
 r?.getString("message")  // "Fan at 3." (short text you can show or read aloud)
 ```
 
 Methods: `info`, `request_access`, `get_state`, `set_power`, `set_ac`, `set_temperature`, `set_fan`, `set_recirculation`,
-`set_airflow`, `set_defrost`, `set_auto`, `set_max_cooling`, `get_car_info`. Arguments and reply keys are in [CarApi.kt](app/src/main/java/com/overlay/byd/destroyer/services/CarApi.kt)
-(copy that file into your app). On Android 11+, add `<queries><package android:name="com.overlay.byd.destroyer.services"/></queries>`.
+`set_airflow`, `set_defrost`, `set_auto`, `set_max_cooling`, `get_car_info`. Arguments and reply keys are in [CarApi.kt](app/src/main/java/com/gil/byd/destroyer/services/CarApi.kt)
+(copy that file into your app). On Android 11+, add `<queries><package android:name="com.gil.byd.destroyer.services"/></queries>`.
 
-First time: call `request_access`, then open the app with action `com.overlay.byd.destroyer.services.action.REQUEST_ACCESS`
+First time: call `request_access`, then open the app with action `com.gil.byd.destroyer.services.action.REQUEST_ACCESS`
 so the user can allow your app.
