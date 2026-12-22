@@ -18,6 +18,8 @@ Apps and [Morphe](https://morphe.software) patches made to work together on BYD 
 A small background app that lets other apps read your BYD's live state and control its climate — no root, nothing intrusive added to the screen.
 Made for the **BYD Destroyer 05 Dynamic**. The Premium can be picked too (under **Car model**), though it hasn't been tested yet.
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/darkfakinaway69)
+
 ![BYD Destroyer Services](docs/screenshots/main-light-3.png)
 
 ## Why Energy Learning?
