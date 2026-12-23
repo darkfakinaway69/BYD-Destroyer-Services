@@ -15,7 +15,7 @@ Apps, [Morphe](https://morphe.software) patches, and tools made to work together
 - **[Files (DocumentsUI)](https://github.com/darkfakinaway69/documentsui-for-byd-destroyer)** — Runs Google's Files (DocumentsUI) on Android 10 BYD head units with internal storage, Downloads, SD card, and USB drive support.
 
 **Tools**
-- **[openWakeWord maker](https://github.com/darkfakinaway69/openwakeword-maker)** — Generates custom on-device .tflite wake word models for BYD Destroyer Assistant on GitHub Actions.
+- **[openWakeWord maker](https://github.com/darkfakinaway69/openwakeword-maker)** — Generates custom on-device `.tflite` wake word models for BYD Destroyer Assistant on GitHub Actions.
 
 ---
 
