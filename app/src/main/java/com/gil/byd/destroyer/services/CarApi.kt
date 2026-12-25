@@ -26,7 +26,7 @@ object CarApi {
     const val GET_STATE = "get_state"
     const val SET_POWER = "set_power"             // ON (climate system on/off)
     const val SET_AC = "set_ac"                   // ON (compressor / cooling; off = fan only)
-    const val SET_TEMPERATURE = "set_temperature" // CELSIUS (17-33), ZONE (driver | passenger | both, default both)
+    const val SET_TEMPERATURE = "set_temperature" // CELSIUS (17-33, else refused with ERR_BAD_VALUE), ZONE (driver | passenger | both, default both)
     const val SET_FAN = "set_fan"                 // LEVEL (FAN_MIN..FAN_MAX, usually 1-7)
     const val SET_RECIRCULATION = "set_recirculation" // ON (true = inside air, false = outside air)
     const val SET_AIRFLOW = "set_airflow"         // MODE (face | face_feet | feet | feet_windshield; since API 3 also
