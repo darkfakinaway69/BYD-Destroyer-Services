@@ -77,3 +77,4 @@ Methods: `info`, `request_access`, `get_state`, `set_power`, `set_ac`, `set_temp
 
 First time: call `request_access`, then open the app with action `com.gil.byd.destroyer.services.action.REQUEST_ACCESS`
 so the user can allow your app.
+
