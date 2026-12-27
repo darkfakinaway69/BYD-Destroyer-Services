@@ -18,7 +18,7 @@ object CarApi {
     const val AUTHORITY = "com.gil.byd.destroyer.services.car"
     const val PACKAGE = "com.gil.byd.destroyer.services"
     const val ACTION_REQUEST_ACCESS = "com.gil.byd.destroyer.services.action.REQUEST_ACCESS"
-    const val API_VERSION = 15    // 15: GET_CAR_INFO has the energy model in Google's own parts (ROAD_CONSTANT_N, ROAD_QUADRATIC_N, AUX_BASE_W, AUX_AC_W_PER_C) and the climate it needs (AC_ON, TEMP_OUTSIDE, TEMP_SET). 14: GET_CAR_INFO has the learned formula (LEARNED_FORMULA, LEARNED_WH_PER_LITRE, LEARNED_KM) and the road load for Maps (ROAD_ROLLING_N, ROAD_DRAG_N); the LEARNED_* figures now come from it. 13: LIGHTS has the front and rear fog lamps; LEARNED_EV_FUEL_USE. 12: GET_CAR_INFO has TANK and the energy use learned while driving (LEARNED_*). 11: GET_CAR_INFO has GEAR, and changes to the gear, lights, doors and windows are announced on content://com.gil.byd.destroyer.services.car/car_info (ContentObserver) while an app reads the car. 10: GET_CAR_INFO has DRIVE_MODE, BATTERY_HOLD, ENGINE_RPM, ENGINE_POWER, ENERGY_STATE. 9: GET_CAR_INFO has BATTERY_CAPACITY and BATTERY_ENERGY, INFO has BATTERY_CAPACITY. 8: GET_CAR_INFO has PRESSURE_UNIT. 2: INFO also has CAR_MODEL and MIRRORS_WITH_REAR. 3: SET_AUTO, SET_MAX_COOLING, 3 more airflow modes, TEMP_OUTSIDE. 4: GET_CAR_INFO. 5: LIGHTS. 6: TYRE_TEMPS. 7: LIGHTS has the turn signals, INFO has CAR_TRIM and HAS_SUNROOF
+    const val API_VERSION = 17    // 17: GET_ARRIVALS takes ROUTE_TAKES, and gives ROAD_ONLY_N, LOSS_SPEEDS, LOSS_WATTS and CORRECTION; LOSS_BRAKING is learned. 16: GET_ARRIVALS. 15: GET_CAR_INFO has the energy model in Google's own parts (ROAD_CONSTANT_N, ROAD_QUADRATIC_N, AUX_BASE_W, AUX_AC_W_PER_C) and the climate it needs (AC_ON, TEMP_OUTSIDE, TEMP_SET). 14: GET_CAR_INFO has the learned formula (LEARNED_FORMULA, LEARNED_WH_PER_LITRE, LEARNED_KM) and the road load for Maps (ROAD_ROLLING_N, ROAD_DRAG_N); the LEARNED_* figures now come from it. 13: LIGHTS has the front and rear fog lamps; LEARNED_EV_FUEL_USE. 12: GET_CAR_INFO has TANK and the energy use learned while driving (LEARNED_*). 11: GET_CAR_INFO has GEAR, and changes to the gear, lights, doors and windows are announced on content://com.gil.byd.destroyer.services.car/car_info (ContentObserver) while an app reads the car. 10: GET_CAR_INFO has DRIVE_MODE, BATTERY_HOLD, ENGINE_RPM, ENGINE_POWER, ENERGY_STATE. 9: GET_CAR_INFO has BATTERY_CAPACITY and BATTERY_ENERGY, INFO has BATTERY_CAPACITY. 8: GET_CAR_INFO has PRESSURE_UNIT. 2: INFO also has CAR_MODEL and MIRRORS_WITH_REAR. 3: SET_AUTO, SET_MAX_COOLING, 3 more airflow modes, TEMP_OUTSIDE. 4: GET_CAR_INFO. 5: LIGHTS. 6: TYRE_TEMPS. 7: LIGHTS has the turn signals, INFO has CAR_TRIM and HAS_SUNROOF
 
     // Methods
     const val INFO = "info"                       // -> VERSION, API, AVAILABLE, MODEL, TESTED_ON, ACCESS, CAR_MODEL, MIRRORS_WITH_REAR
@@ -36,6 +36,7 @@ object CarApi {
     const val SET_MAX_COOLING = "set_max_cooling" // ON. Since API 3
 
     const val GET_CAR_INFO = "get_car_info"       // read only: the "Car info" keys below. Since API 4
+    const val GET_ARRIVALS = "get_arrivals"       // read only: battery and fuel on arrival, for a navigation app. Since API 16, see below
 
     // Arguments
     const val ON = "on"
@@ -80,7 +81,8 @@ object CarApi {
     const val BATTERY_CAPACITY = "battery_capacity"   // double, kWh: the model's (Dynamic 8.3, Premium 18.3) or the person's own. In INFO and GET_CAR_INFO, since API 9
     // Hybrid, since API 10, NOT confirmed while driving yet (read parked: hev, 50%, 0 rpm).
     const val DRIVE_MODE = "drive_mode"               // ev | force_ev | hev | fuel | keep | stop
-    const val BATTERY_HOLD = "battery_hold"           // int %, the battery level the car keeps (its SOC target)
+    const val BATTERY_HOLD = "battery_hold"           // int %, the battery level set in the car for Save. It only counts while BATTERY_SAVE is true
+    const val BATTERY_SAVE = "battery_save"           // boolean, true: the car is in Save (it keeps BATTERY_HOLD), false: in Auto. Missing when the car doesn't say. Since API 16
     const val ENGINE_RPM = "engine_rpm"               // int, 0 = engine off
     const val ENGINE_POWER = "engine_power"           // int, BYD's engine power number (-100..300, probably kW)
     const val ENERGY_STATE = "energy_state"           // int, BYD's raw ENERGY_STATE_* (17 fuel drive, 18 generating, 23 idling…)
@@ -111,7 +113,7 @@ object CarApi {
     const val LEARNED_KM = "learned_km"               // int, km learned from so far (always sent; the figures from 30 km)
     const val LEARNED_WH_PER_LITRE = "learned_wh_per_litre" // double, Wh of driving one litre of fuel gives with the battery at the kept level
     const val LEARNED_WH_PER_LITRE_ABOVE = "learned_wh_per_litre_above" // double, the same while the engine helps above the kept level
-    const val LEARNED_FORMULA = "learned_formula"     // double[7]: Wh/km, Wh/km per (km/h)², W, W per °C of A/C, Wh per (km/h)² gained, Wh per litre above the kept level, at it
+    const val LEARNED_FORMULA = "learned_formula"     // double[7]: Wh/km, Wh/km per (km/h)², W, W per °C of A/C (as AUX_AC_W_PER_C), Wh per (km/h)² gained, Wh per litre above the kept level, at it
     const val ROAD_ROLLING_N = "road_rolling_n"       // double, N: Maps' constant road load (with the car's own load and the A/C at the usual speed)
     const val ROAD_DRAG_N = "road_drag_n"             // double, N per (m/s)²: Maps' air drag
     // Since API 15: the learned formula in the parts of Google's energy model (speeds in m/s, drains in watts). Unlike
@@ -120,11 +122,36 @@ object CarApi {
     const val ROAD_CONSTANT_N = "road_constant_n"     // double, N: rolling, drivetrain and the usual traffic
     const val ROAD_QUADRATIC_N = "road_quadratic_n"   // double, N per (m/s)²: air
     const val AUX_BASE_W = "aux_base_w"               // double, W the car draws besides driving, A/C off (screens, pumps…)
-    const val AUX_AC_W_PER_C = "aux_ac_w_per_c"       // double, W the A/C draws per °C the outside is above the set temperature (at least 1 °C)
+    const val AUX_AC_W_PER_C = "aux_ac_w_per_c"       // double, W the A/C draws per °C the outside is above the set temperature (at least 1 °C), right for the temperatures now
     // The climate now, for the drain table and the air density (since API 15; left out when not reported).
     const val AC_ON = "ac_on"                         // boolean, the A/C is cooling (climate on and A/C on)
     const val TEMP_SET = "temp_set"                   // int, °C set
     // TEMP_OUTSIDE (above) is also in GET_CAR_INFO since API 15.
+    // GET_ARRIVALS, since API 16: for a navigation app that plans as for an electric car. It knows the route, so it says how much energy
+    // a trip takes; this app knows the hybrid, so it says what that leaves. If the trip takes n percent of the battery's capacity (an electric
+    // car's battery now minus its battery on arrival; below 0% counts on), then ARRIVE_BATTERY[n] and ARRIVE_FUEL[n] are the percents left.
+    // Past the end of the arrays the fuel has run out: the last ones count. The reply also has BATTERY, FUEL, BATTERY_CAPACITY, BATTERY_ENERGY, LEARNED_KM,
+    // and always (from a starting guess before 30 km are learned) ROAD_CONSTANT_N, ROAD_QUADRATIC_N, AUX_BASE_W, AUX_AC_W_PER_C,
+    // AC_ON, TEMP_OUTSIDE and TEMP_SET. The lists follow the car's mode (DRIVE_MODE, BATTERY_SAVE): above KEPT_LEVEL the battery goes down to it;
+    // below it (Save) the engine charges it, so the battery on arrival can be higher than now. MESSAGE says in a sentence what they are based on.
+    const val ARRIVE_BATTERY = "arrive_battery"       // int[], %
+    const val ARRIVE_FUEL = "arrive_fuel"             // int[], %; missing when the car doesn't report its fuel
+    const val KEPT_LEVEL = "kept_level"               // int %, the level the battery goes to now: in Save where it usually stays with the driver's setting (a little below it), else the car model's
+    const val LEARNED = "learned"                     // boolean, false: still the starting guess
+    const val MASS_KG = "mass_kg"                     // int, with a driver
+    const val MOTOR_W = "motor_w"                     // int
+    const val CHARGING_W = "charging_w"               // int, AC charging
+    const val LOSS_BRAKING = "loss_braking"           // double, the share of the braking energy that doesn't come back
+    // Since API 17: what stop-and-go costs by speed, and the planner's figures held against what the car really used.
+    /**
+     * GET_ARRIVALS' argument, int[]: what the planner said since the last call that the routes on its screen take, in percent of the battery's capacity (n
+     * above), the latest last; empty when it shows none. The lists in the reply are then corrected ([CORRECTION]). Leave it out if you don't use [LOSS_WATTS].
+     */
+    const val ROUTE_TAKES = "route_takes"
+    const val ROAD_ONLY_N = "road_only_n"             // double, N: ROAD_CONSTANT_N without the usual traffic. Goes with LOSS_WATTS
+    const val LOSS_SPEEDS = "loss_speeds"             // double[], m/s: average speeds on a road, stops included
+    const val LOSS_WATTS = "loss_watts"               // double[], W: what stopping and speeding up again costs at each of LOSS_SPEEDS, less what braking gives back
+    const val CORRECTION = "correction"               // double, what the car really takes for 1 that the planner says; already in the lists
     // Int arrays, -1 = not reported.
     const val PRESSURE_UNIT = "pressure_unit"         // "psi" or "kpa": how the person wants to see TYRES (still sent in kPa). Since API 8
     const val THEME = "theme"                         // "nebula", "aurora" or "prism": the app's colorway for the Maps live card.

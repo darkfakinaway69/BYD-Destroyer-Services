@@ -4,8 +4,8 @@ Apps, [Morphe](https://morphe.software) patches, and tools made to work together
 
 **Apps**
 - **[BYD Destroyer Assistant](https://github.com/darkfakinaway69/BYD-Destroyer-Assistant)** — A Gemini voice assistant overlay using your own API key, with custom themes (default **Dusty Nebula**), permanent bubble mode, wake word support, and hands-free car & camera control.
-- **[BYD Destroyer Services](https://github.com/darkfakinaway69/BYD-Destroyer-Services)** — Background service that reads live car data and **integrates climate control into BYD Destroyer Assistant's voice commands**. It also powers **real-time battery, fuel, and range estimates inside the patched Google Maps Automotive** EV/Hybrid planner and Car info live card, plus home screen widgets for car status, tyres, levels, and fuel use.
-- **[BYD Destroyer Camera](https://github.com/darkfakinaway69/BYD-Destroyer-Camera)** — Pixel Camera-based app for taking photos, Night shots, videos, and time lapses for fun (not intended for continuous dashcam security recording), with HDR, 22 color palettes, and voice control via BYD Destroyer Assistant.
+- **[BYD Destroyer Services](https://github.com/darkfakinaway69/BYD-Destroyer-Services)** — Background service that reads live car data and **integrates climate control into BYD Destroyer Assistant's voice commands**. It also powers **real-time battery, fuel, and range estimates inside the patched Google Maps Automotive** EV/Hybrid planner and Car info live card, plus home screen widgets for car status, tyres, levels, fuel use, driving style, and climate control.
+- **[BYD Destroyer Camera](https://github.com/darkfakinaway69/BYD-Destroyer-Camera)** — App for taking photos, Night shots, videos, and time lapses for fun (not intended for continuous dashcam security recording), with HDR, 22 color palettes, and voice control via BYD Destroyer Assistant.
 - **[BYD Destroyer Launcher](https://github.com/darkfakinaway69/BYD-Destroyer-Launcher)** — A Material 3 home screen with widgets, a floating dock, and an apps list, with car cards from BYD Destroyer Services.
 
 **Morphe Patches**
@@ -26,34 +26,55 @@ Made for the **BYD Destroyer 05 Dynamic**. The Premium can be picked too (under 
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/darkfakinaway69)
 
-![BYD Destroyer Services](docs/screenshots/main-light-3.png)
+![Car section: battery, fuel, gear, range, driving style, 12 V battery and tyres](docs/screenshots/main-light-3.png)
+
+![Climate section, with example voice commands](docs/screenshots/climate-light.png)
+
+*Pictures of version 1.8.5, with sample values.*
 
 ## Why Energy Learning?
 
 Google Maps can predict your **arrival battery percentage** and plan charging stops automatically, but natively that feature is limited to **full battery-electric vehicles (BEVs)** on **Android Automotive OS (Google built-in)** — such as select Volvo, Polestar, Ford, Renault, and GM models — plus a limited set of compatible BEVs via Android Auto. **Plug-in hybrids (PHEVs)** and standard hybrids aren't supported for arrival battery percentages or hybrid fuel-usage estimates.
 
 **BYD Destroyer Services** bridges that gap by learning directly from how *your* car actually drives:
-- Builds a personalized **energy & efficiency profile** from everyday trips — speed/road-load behavior, base and A/C draw by outside temperature, battery-level behavior, and engine/EV driving patterns.
+- Builds a personalized **energy & efficiency profile** from everyday trips — speed/road-load behavior, base and A/C draw by outside temperature, battery-level behavior, regenerative braking (Standard or Larger), and engine/EV driving patterns.
 - Tracks **real fuel use** from the fuel gauge, refuels, and distance driven (in both km/L and L/100 km).
 - Today, that learned model powers **Range now**, **Trip estimate**, and **Export learned profile** right inside the app's **Energy** section.
-- Looking ahead, these learned energy tables and efficiency curves are structured to feed **Google Maps navigation battery-on-arrival predictions** alongside **estimated fuel usage for hybrid cars**, bringing EV-style trip predictions to PHEVs like the Destroyer 05.
+- It also gives the patched **Google Maps** its **battery and fuel on arrival**, bringing EV-style trip predictions to PHEVs like the Destroyer 05, and corrects Maps' estimate by what your car really used on its routes.
 
 ## Features
 
 - **Climate:** on/off, A/C (cooling), temperature 17–33°C, fan 1–7, recirculation, auto mode, max cooling, airflow (face, face + feet, feet, feet + windshield, windshield, face + windshield, face + feet + windshield), front and rear defrost, and outside temperature.
 - **Car info:** battery (with estimated kWh remaining: 8.3 kWh Dynamic, 18.3 kWh Premium, or enter your own), fuel, range, distance, doors, driver window, lights, and tyre pressure & temperature — updated every 2 seconds. Read only.
-- **Refreshed Car drawing:** Destroyer 05 illustration showing open doors, headlights, tail-light glow, rear fog glow, and tyre pressure/temperature.
+- **Car drawing:** Destroyer 05 illustration showing open doors, headlights, tail-light glow, rear fog glow, and tyre pressure/temperature.
 - **Sections:** Cleanly organized into **Car**, **Energy**, **Climate**, and **App**.
-- **Energy & learning:** Continuous efficiency learning, **Drive mode** (showing the real battery level the car keeps and whether the engine is running), **Range now**, **Trip estimate**, real fuel-use tracking, and **Export learned profile**.
+- **Energy & learning:** Continuous efficiency learning, **Drive mode** (showing the real battery level the car keeps and whether the engine is running), **Range now**, **Trip estimate**, real fuel-use tracking, and **Export learned profile**. Range and trip estimates appear after 30 km of driving and get more accurate the more you drive.
+- **Auto and Save:** reads which one the car is in and the battery percentage that is set, and the estimates follow it.
+- **Eco, Normal, Sport (being tested):** shows which one is on and switches it, also while driving, from the app or a 3-in-1 widget.
+- **Voice (off until you turn it on):** can say "Eco mode activated" or "Sport mode activated" when the car changes to it, with the speech app and voice you choose, on the car's navigation volume.
+- **12 V battery:** its voltage in the Car section, if the car reports it.
 - **Checked with the car:** every climate change is read back; if the car missed it, it's sent again.
 - **For other apps:** one simple API (see below). **BYD Destroyer Assistant** uses it for voice commands.
 - **You decide:** apps from the same developer work right away; any other app must be allowed once. One switch turns all app access off.
 - **Try it:** test every control from the app's screen.
 - **Voice commands:** example phrases for BYD Destroyer Assistant, grouped by feature.
-- **Check this car:** saves a diagnostic report to Download (or shares it) so other BYD models can be added, with optional window and lock tests.
+- **Check this car:** makes a diagnostic report, saved to Downloads or shared as you choose, so other BYD models can be added, with optional window and lock tests.
 - **Easy to remove:** uninstall it, and apps that use it simply lose car controls.
 
-### BYD Destroyer 05 (Dynamic and Premium)
+## Home screen widgets
+
+![Some of the home screen widgets](docs/screenshots/widgets-light.png)
+
+20 widgets for any launcher that supports Android widgets, each its own entry in the widget list:
+
+- **Car:** Gear, mode and range · Battery and fuel · Fuel use · Tyres, doors and lights · Drive mode, gear, range · Driving style (Eco, Normal, Sport).
+- **Climate buttons:** Climate power, Auto, A/C, Fan only, Circulation, Front defrost, Rear and mirror defrost, Max cool.
+- **Climate controls:** Temperature, Fan speed, Airflow, All buttons, Temperature and fan, or Everything in one.
+- **Any size:** from one small tile to the whole screen; a small one shows fewer things, so it stays easy to read and tap.
+- **Matching colors:** on BYD Destroyer Launcher they take the launcher's colors (App › Theme › **Match launcher colors**).
+
+## BYD Destroyer 05 (Dynamic and Premium)
+
 - **Side mirror heating:** heats with the rear defrost. *"Defrost my side mirrors"* turns it on.
 - **One cabin temperature:** both temperature dials are linked.
 - **Windows and locks:** status of what your car reports (the Dynamic reports only the driver window).
@@ -72,7 +93,7 @@ r?.getString("message")  // "Fan at 3." (short text you can show or read aloud)
 ```
 
 Methods: `info`, `request_access`, `get_state`, `set_power`, `set_ac`, `set_temperature`, `set_fan`, `set_recirculation`,
-`set_airflow`, `set_defrost`, `set_auto`, `set_max_cooling`, `get_car_info`. Arguments and reply keys are in [CarApi.kt](app/src/main/java/com/gil/byd/destroyer/services/CarApi.kt)
+`set_airflow`, `set_defrost`, `set_auto`, `set_max_cooling`, `get_car_info`, `get_arrivals`. Arguments and reply keys are in [CarApi.kt](app/src/main/java/com/gil/byd/destroyer/services/CarApi.kt)
 (copy that file into your app). On Android 11+, add `<queries><package android:name="com.gil.byd.destroyer.services"/></queries>`.
 
 First time: call `request_access`, then open the app with action `com.gil.byd.destroyer.services.action.REQUEST_ACCESS`
