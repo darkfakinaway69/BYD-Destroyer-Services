@@ -25,19 +25,30 @@ Apps, [Morphe](https://morphe.software) patches, and tools made to work together
 A small background app that lets other apps read your BYD's live state and control its climate — no root, nothing intrusive added to the screen.
 Made for the **BYD Destroyer 05 Dynamic**. The **Premium** and **BYD Seagull (Full EV)** can be picked too (under **Car model**), though they haven't been tested on a car yet.
 
+> **Want your BYD supported?** I can only add a car with its logs. See [which logs to send](#get-your-car-supported).
+
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/darkfakinaway69)
 
-![Car section: battery, fuel, gear, range, driving style, 12 V battery and tyres with soft-ridged Destroyer 05 drawing](docs/screenshots/main-light-4.png)
+![Car section: battery, fuel, gear, range, driving style, 12 V battery and tyres with soft-ridged Destroyer 05 drawing](docs/screenshots/main-light-5.png)
 
-![Energy section: range and trips, learned energy use, drive mode and fuel](docs/screenshots/energy-light.png)
+![Energy section: range and trips, learned energy use, drive mode and fuel](docs/screenshots/energy-light-2.png)
 
-![Climate section, with example voice commands](docs/screenshots/climate-light-2.png)
+![Climate section, with example voice commands](docs/screenshots/climate-light-3.png)
 
-![Announce section: the voice, a message at the car's startup and the driving style, each with its own words](docs/screenshots/announce-light.png)
+![Announce section: the voice, a message at the car's startup and the driving style, each with its own words](docs/screenshots/announce-light-2.png)
 
-![App section: car model, Hybrid/Full EV powertrain switch, car colour, battery capacity, updates](docs/screenshots/app-light-2.png)
+![App section: car model, Hybrid/Full EV powertrain switch, car colour, battery capacity, updates](docs/screenshots/app-light-3.png)
 
 *Sample values shown.*
+
+## Get your car supported
+
+I don't have every BYD, so to support yours **you must send me its logs**. Park the car, stay in **P**, then:
+
+1. **Car check report (required):** open **App → Check this car → Run car check → Guided check**. Fill in your car's details, follow every step and tap **"Don't have this"** for what your car lacks. At the end, tap **Save to Downloads**. The file is `BYD-Destroyer-Services-car-check-….txt`. The Quick check alone isn't enough.
+2. **Drive readings and learned profile (for range and trip estimates):** leave the app installed and drive at least 30 km. Then open **Energy** and tap **Export readings** (`drive-log-….csv`) and **Export learned profile** (`learned-profile-….json`).
+
+[Open an issue](https://github.com/darkfakinaway69/BYD-Destroyer-Services/issues/new) with your **model, trim and year**, and attach the files. Issues are public, so look through the files first: they hold car readings, head unit details, this app's recent activity and what you typed in the check. The app doesn't put your location or chassis number (VIN) in them.
 
 ## Why Energy Learning?
 
@@ -72,7 +83,7 @@ Google Maps can predict your **arrival battery percentage** and plan charging st
 
 ## Home screen widgets
 
-![Some of the home screen widgets](docs/screenshots/widgets-light.png)
+![Some of the home screen widgets](docs/screenshots/widgets-light-2.png)
 
 20 widgets for any launcher that supports Android widgets, each its own entry in the widget list:
 
