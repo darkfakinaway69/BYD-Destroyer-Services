@@ -6,12 +6,12 @@ Only tested on a BYD Destroyer 05 (DiLink 3.0, Android 10). I'd like to support 
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/darkfakinaway69)
 
-![Car section: battery, fuel, gear, range, driving style and tyres](docs/screenshots/main-light-5.png)
+![Car section: battery, fuel, gear, range, driving style and tyres](docs/screenshots/main-light-6.png)
 
 <details>
 <summary><b>More screenshots</b></summary>
 
-![Energy section](docs/screenshots/energy-light-2.png)
+![Energy section](docs/screenshots/energy-light-3.png)
 
 ![Climate section](docs/screenshots/climate-light-3.png)
 
@@ -19,7 +19,7 @@ Only tested on a BYD Destroyer 05 (DiLink 3.0, Android 10). I'd like to support 
 
 ![App section](docs/screenshots/app-light-3.png)
 
-![Some of the home screen widgets](docs/screenshots/widgets-light-2.png)
+![Some of the home screen widgets](docs/screenshots/widgets-light-3.png)
 
 </details>
 
@@ -31,9 +31,9 @@ Only tested on a BYD Destroyer 05 (DiLink 3.0, Android 10). I'd like to support 
 - **Climate:** power, temperature, fan, A/C, airflow, recirculation and defrost.
 - **Energy:** learns how much your car really uses, then estimates your range and trips. Needs 30 km of driving first.
 - **Google Maps:** gives the [patched Maps](https://github.com/darkfakinaway69/google-maps-automotive-for-byd-destroyer) your battery and fuel on arrival, for full EVs and hybrids.
-- **Driving style:** shows and switches Eco, Normal and Sport (still being tested).
+- **Driving style:** shows Eco, Normal or Sport.
 - **Announce:** says your own words when the car starts or the driving style changes.
-- **Widgets:** 20 for the home screen, in any size.
+- **Widgets:** 19 for the home screen, in any size.
 - **Privacy:** other apps can only use it after you allow them.
 
 ## Install
