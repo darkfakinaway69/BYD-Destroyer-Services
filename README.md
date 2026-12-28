@@ -23,15 +23,21 @@ Apps, [Morphe](https://morphe.software) patches, and tools made to work together
 # BYD Destroyer Services
 
 A small background app that lets other apps read your BYD's live state and control its climate — no root, nothing intrusive added to the screen.
-Made for the **BYD Destroyer 05 Dynamic**. The Premium can be picked too (under **Car model**), though it hasn't been tested yet.
+Made for the **BYD Destroyer 05 Dynamic**. The **Premium** and **BYD Seagull (Full EV)** can be picked too (under **Car model**), though they haven't been tested on a car yet.
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/darkfakinaway69)
 
-![Car section: battery, fuel, gear, range, driving style, 12 V battery and tyres](docs/screenshots/main-light-3.png)
+![Car section: battery, fuel, gear, range, driving style, 12 V battery and tyres with soft-ridged Destroyer 05 drawing](docs/screenshots/main-light-4.png)
 
-![Climate section, with example voice commands](docs/screenshots/climate-light.png)
+![Energy section: range and trips, learned energy use, drive mode and fuel](docs/screenshots/energy-light.png)
 
-*Pictures of version 1.8.5, with sample values.*
+![Climate section, with example voice commands](docs/screenshots/climate-light-2.png)
+
+![Announce section: the voice, a message at the car's startup and the driving style, each with its own words](docs/screenshots/announce-light.png)
+
+![App section: car model, Hybrid/Full EV powertrain switch, car colour, battery capacity, updates](docs/screenshots/app-light-2.png)
+
+*Sample values shown.*
 
 ## Why Energy Learning?
 
@@ -47,19 +53,21 @@ Google Maps can predict your **arrival battery percentage** and plan charging st
 
 - **Climate:** on/off, A/C (cooling), temperature 17–33°C, fan 1–7, recirculation, auto mode, max cooling, airflow (face, face + feet, feet, feet + windshield, windshield, face + windshield, face + feet + windshield), front and rear defrost, and outside temperature.
 - **Car info:** battery (with estimated kWh remaining: 8.3 kWh Dynamic, 18.3 kWh Premium, or enter your own), fuel, range, distance, doors, driver window, lights, and tyre pressure & temperature — updated every 2 seconds. Read only.
-- **Car drawing:** Destroyer 05 illustration showing open doors, headlights, tail-light glow, rear fog glow, and tyre pressure/temperature.
-- **Sections:** Cleanly organized into **Car**, **Energy**, **Climate**, and **App**.
+- **Car drawing:** Destroyer 05 illustration with subtle sculpted hood ridges, matching background gradient, open doors, headlights, tail-light glow, rear fog glow, and tyre pressure/temperature. Paint colour (**Cosmos Black**, **Arctic White**, **Harbour Grey**, **Quartz Blue**) and sunroof are set here and shared with the home screen widget and patched Google Maps.
+- **Full EV & Hybrid support:** pick **Hybrid** or **Full EV** under **Status → Powertrain** (automatically set when picking **BYD Seagull**). In Full EV mode, energy learning works without a fuel gauge or engine, range and trip estimates run battery-only down to 0%, and fuel-only rows/controls are hidden.
+- **Sections:** Cleanly organized into **Car**, **Energy**, **Climate**, **Announce**, and **App**.
 - **Energy & learning:** Continuous efficiency learning, **Drive mode** (showing the real battery level the car keeps and whether the engine is running), **Range now**, **Trip estimate**, real fuel-use tracking, and **Export learned profile**. Range and trip estimates appear after 30 km of driving and get more accurate the more you drive.
 - **Auto and Save:** reads which one the car is in and the battery percentage that is set, and the estimates follow it.
 - **Eco, Normal, Sport (being tested):** shows which one is on and switches it, also while driving, from the app or a 3-in-1 widget.
-- **Voice (off until you turn it on):** can say "Eco mode activated" or "Sport mode activated" when the car changes to it, with the speech app and voice you choose, on the car's navigation volume.
+- **Announce (off until you turn it on):** says your own words when you start the car, and when it changes to Eco, Normal or Sport, with the speech app and voice you choose, on the car's navigation volume.
 - **12 V battery:** its voltage in the Car section, if the car reports it.
 - **Checked with the car:** every climate change is read back; if the car missed it, it's sent again.
 - **For other apps:** one simple API (see below). **BYD Destroyer Assistant** uses it for voice commands.
 - **You decide:** apps from the same developer work right away; any other app must be allowed once. One switch turns all app access off.
 - **Try it:** test every control from the app's screen.
 - **Voice commands:** example phrases for BYD Destroyer Assistant, grouped by feature.
-- **Check this car:** makes a diagnostic report, saved to Downloads or shared as you choose, so other BYD models can be added, with optional window and lock tests.
+- **Check this car:** offers a **Guided check** (car details with Full EV toggle, before/after steps for lights, hybrid/Save, driving style, and regen with a **"Don't have this"** button on every step, plus optional parked control tests) or a **Quick check** read-only report, saved to Downloads or shared.
+- **Instrument cluster check:** tests whether the car's instrument cluster can display a song name across 6 music sources (parked in P only); results are saved/shared and automatically included in the Car check report.
 - **Easy to remove:** uninstall it, and apps that use it simply lose car controls.
 
 ## Home screen widgets
