@@ -41,7 +41,7 @@ Only tested on a BYD Destroyer 05 (DiLink 3.0, Android 10). I'd like to support 
 1. Download the APK from [Releases](https://github.com/darkfakinaway69/BYD-Destroyer-Services/releases) and install it.
 2. Open it and pick your car under **App → Car model**.
 
-It checks for updates once a day. **Get test versions** also shows the ones not tried in a car yet.
+It checks for updates once a day. **Get test versions** also shows test versions, which come out earlier.
 
 ## Get your car supported
 
