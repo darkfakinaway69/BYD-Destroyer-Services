@@ -36,6 +36,8 @@ Only tested on a BYD Destroyer 05 (DiLink 3.0, Android 10). I'd like to support 
 - **Widgets:** 19 for the home screen, in any size.
 - **Privacy:** other apps can only use it after you allow them.
 
+**How accurate is it?** On test drives with my BYD Destroyer 05, a hybrid, the battery and fuel estimates on arrival in Google Maps have been very accurate so far. They still need testing on more trips and other cars, so please [tell me how close they are on yours](https://github.com/darkfakinaway69/BYD-Destroyer-Services/issues/new).
+
 ## Install
 
 1. Download the APK from [Releases](https://github.com/darkfakinaway69/BYD-Destroyer-Services/releases) and install it.
