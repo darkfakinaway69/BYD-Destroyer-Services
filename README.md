@@ -34,6 +34,7 @@ Only tested on a BYD Destroyer 05 (DiLink 3.0, Android 10). I'd like to support 
 - **Driving style:** shows Eco, Normal or Sport.
 - **Announce:** says your own words when the car starts or the driving style changes, with up to 20 lines for each, picked at random.
 - **Widgets:** 19 for the home screen, in any size.
+- **Languages:** English, Español, Русский, 简体中文, Português (Brasil), ไทย and Bahasa Indonesia. Follows your head unit unless you pick one. The translations are drafts, so [corrections are welcome](https://github.com/darkfakinaway69/BYD-Destroyer-Services/issues).
 - **Privacy:** other apps can only use it after you allow them.
 
 **How accurate is it?** On test drives with my BYD Destroyer 05, a hybrid, the battery and fuel estimates on arrival in Google Maps have been very accurate so far. They still need testing on more trips and other cars, so please [tell me how close they are on yours](https://github.com/darkfakinaway69/BYD-Destroyer-Services/issues/new).
