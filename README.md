@@ -43,6 +43,7 @@ Only tested on a BYD Destroyer 05 (DiLink 3.0, Android 10). I'd like to support 
 
 1. Download the APK from [Releases](https://github.com/darkfakinaway69/BYD-Destroyer-Services/releases) and install it.
 2. Open it and pick your car under **App → Car model**.
+3. On BYD, untick the app under **Disable Autostart**. Do this again after every update, or it stops starting with the car.
 
 It checks for updates once a day. **Get test versions** also shows test versions, which come out earlier.
 
